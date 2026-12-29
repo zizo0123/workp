@@ -1,0 +1,57 @@
+<?php
+use App\Http\Controllers\{AuthController, OffreController, CandidatureController, PortalController};
+use Illuminate\Support\Facades\Route;
+
+Route::post('register', [AuthController::class, 'register']);
+Route::post('login', [AuthController::class, 'login']);
+Route::get('offres', [OffreController::class, 'index']);
+Route::get('entreprises', [PortalController::class, 'publicCompanies']);
+Route::get('entreprises/{entreprise}', [PortalController::class, 'publicCompany']);
+Route::middleware(['auth:sanctum', 'active.account'])->get('mes-offres', [OffreController::class, 'mine']);
+Route::get('offres/{offre}', [OffreController::class, 'show']);
+Route::get('accueil', [PortalController::class, 'home']);
+
+Route::middleware(['auth:sanctum', 'active.account'])->group(function () {
+    Route::post('logout', [AuthController::class, 'logout']);
+    Route::patch('mot-de-passe', [AuthController::class, 'updatePassword']);
+    Route::post('offres', [OffreController::class, 'store']);
+    Route::put('offres/{offre}', [OffreController::class, 'update']);
+    Route::patch('offres/{offre}', [OffreController::class, 'update']);
+    Route::delete('offres/{offre}', [OffreController::class, 'destroy']);
+    Route::post('offres/{offre}/candidatures', [CandidatureController::class, 'store']);
+    Route::get('candidatures', [CandidatureController::class, 'index']);
+    Route::patch('candidatures/{candidature}', [CandidatureController::class, 'update']);
+    Route::get('candidatures/{candidature}/cv', [CandidatureController::class, 'cv']);
+    Route::get('profil', [PortalController::class, 'profile']);
+    Route::put('profil', [PortalController::class, 'updateProfile']);
+    Route::post('profil/cv', [PortalController::class, 'uploadCv']);
+    Route::post('profil/avatar', [PortalController::class, 'uploadAvatar']);
+    Route::get('profil/cv', [PortalController::class, 'downloadCv']);
+    Route::post('profil/logo', [PortalController::class, 'uploadCompanyLogo']);
+    Route::post('profil/couverture', [PortalController::class, 'uploadCompanyCover']);
+    Route::post('offres/{offre}/signalement', [PortalController::class, 'createReport']);
+    Route::get('parametres', [PortalController::class, 'settings']);
+    Route::put('parametres', [PortalController::class, 'updateSettings']);
+    Route::get('notifications', [PortalController::class, 'notifications']);
+    Route::patch('notifications/{notification}/lu', [PortalController::class, 'readNotification']);
+    Route::delete('notifications/{notification}', [PortalController::class, 'deleteNotification']);
+    Route::delete('notifications', [PortalController::class, 'clearNotifications']);
+    Route::get('conversations', [PortalController::class, 'conversations']);
+    Route::delete('conversations', [PortalController::class, 'clearConversations']);
+    Route::delete('conversations/{conversation}', [PortalController::class, 'clearConversation']);
+    Route::get('conversations/{conversation}/messages', [PortalController::class, 'messages']);
+    Route::post('conversations/{conversation}/messages', [PortalController::class, 'sendMessage']);
+    Route::patch('conversations/{conversation}/messages/{message}', [PortalController::class, 'updateMessage']);
+    Route::delete('conversations/{conversation}/messages/{message}', [PortalController::class, 'deleteMessage']);
+    Route::get('admin/dashboard', [PortalController::class, 'adminDashboard']);
+    Route::get('admin/candidatures', [PortalController::class, 'adminApplications']);
+    Route::patch('admin/offres/{offre}', [PortalController::class, 'adminUpdateOffer']);
+    Route::get('admin/categories', [PortalController::class, 'adminCategories']);
+    Route::post('admin/categories', [PortalController::class, 'saveCategory']);
+    Route::put('admin/categories/{category}', [PortalController::class, 'saveCategory']);
+    Route::delete('admin/categories/{category}', [PortalController::class, 'deleteCategory']);
+    Route::get('admin/signalements', [PortalController::class, 'adminReports']);
+    Route::patch('admin/signalements/{report}', [PortalController::class, 'updateReport']);
+    Route::patch('admin/users/{user}/status', [PortalController::class, 'updateUserStatus']);
+    Route::delete('admin/offres/{offre}', [PortalController::class, 'deleteOffer']);
+});

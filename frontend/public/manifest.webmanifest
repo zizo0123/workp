@@ -1,0 +1,10 @@
+{
+  "name": "WorkUp · Stages et emploi",
+  "short_name": "WorkUp",
+  "description": "Découvrez des stages et des offres d'emploi au Maroc.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#5426c9",
+  "icons": []
+}
